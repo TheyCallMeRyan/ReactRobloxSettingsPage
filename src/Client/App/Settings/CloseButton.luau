@@ -4,8 +4,7 @@ local Sift = require("@roblox_packages/Sift")
 local merge = Sift.Dictionary.merge
 local useContext = React.useContext
 local ThemesContext = require("../ThemesContext")
-local Hooks = require("../Hooks")
-local useToggleState = Hooks.useToggleState
+local useToggleState = require("../Hooks/useToggleState")
 
 export type Props = {
     OnClick: (() -> ())?,

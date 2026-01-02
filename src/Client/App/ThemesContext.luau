@@ -11,11 +11,16 @@ local Themes = {
         topbarPadding = 0,
         topbarTabPadding = 3,
         topbarMinDraggerWidth = 20,
-        topbarBackgroundColor = Color3.fromRGB(0, 0, 0),
-        topbarBackgroundTransparency = 0.6,
+        topbarColor = Color3.fromRGB(0, 0, 0),
+        topbarTransparency = 0.6,
+        topbarDragTransparency = 0.6,
+
+        topbarDraggerColor = Color3.fromRGB(255, 255, 255),
+        topbarDraggerTransparency = 1,
+        topbarDraggerDragTransparency = 1,
 
         tabSelectedColor = Color3.fromRGB(84, 84, 255),
-        tabBackgroundColor = Color3.fromRGB(255, 255, 255),
+        tabColor = Color3.fromRGB(255, 255, 255),
         tabTransparency = 1,
         tabHoverTransparency = 0.75,
         tabTextSize = 14,
@@ -38,7 +43,7 @@ local Context = React.createContext(default)
 local function Provider(props: {
 	children: React.ReactNode,
 })
-	local theme, setTheme = React.useState(default)
+	local theme, _setTheme = React.useState(default)
 
 	return e(Context.Provider, {
 		value = theme,

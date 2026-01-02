@@ -5,6 +5,7 @@ local ThemesContext = require("../ThemesContext")
 
 export type Props = {
     children: { [string]: React.ReactNode }?,
+    OnResize: (dragDelta: UDim2) -> (),
 }
 
 local Directions = {

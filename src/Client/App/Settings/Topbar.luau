@@ -6,6 +6,8 @@ local useContext = React.useContext
 local ThemesContext = require("../ThemesContext")
 local CloseButton = require("./CloseButton")
 local TabButton = require("./TabButton")
+local Dragger = require("./Dragger")
+local useToggleState = require("../Hooks/useToggleState")
 
 export type Props = {
     Draggable: boolean,
@@ -14,7 +16,8 @@ export type Props = {
     Tabs: { [string]: { Icon: string, LayoutOrder: number } },
     CurrentTab: string,
 
-    TabClicked: ((tab: string) -> ())?,
+    OnTabClicked: ((tab: string) -> ())?,
+    OnDrag: (dragDelta: UDim2) -> (),
 }
 
 function Topbar(props: Props)  
@@ -23,6 +26,8 @@ function Topbar(props: Props)
     local topbarPadding = theme.topbarPadding
     local topbarMinDraggerWidth = theme.topbarMinDraggerWidth
     local topbarTabPadding = theme.topbarTabPadding
+
+    local dragState = useToggleState(false)
 
     local Tabs = {}
 
@@ -34,11 +39,7 @@ function Topbar(props: Props)
             Native = {
                 LayoutOrder = data.LayoutOrder,
             },
-            OnClick = function()
-                if props.TabClicked then
-                    props.TabClicked(tabName)
-                end
-            end,
+            OnTabClicked = props.OnTabClicked,
         })
     end
 
@@ -51,8 +52,10 @@ function Topbar(props: Props)
         Size = UDim2.new(1, 0, 0, topbarHeight),
         Position = UDim2.fromScale(0, 0),
         AnchorPoint = Vector2.new(0, 0),
-        BackgroundColor3 = theme.topbarBackgroundColor,
-        BackgroundTransparency = theme.topbarBackgroundTransparency,
+        BackgroundColor3 = theme.topbarColor,
+        BackgroundTransparency = if dragState.on 
+            then theme.topbarDragTransparency 
+            else theme.topbarTransparency,
         BorderSizePixel = 0,
         [React.Change.AbsoluteSize] = onSizeChange, 
     }, {
@@ -98,12 +101,16 @@ function Topbar(props: Props)
             }),
         }, Tabs :: any),
         
-        Dragger = e("Frame", {
-            Size = UDim2.fromScale(1, 1),
-            Position = UDim2.fromScale(0, 0),
-            AnchorPoint = Vector2.new(0, 0),
-            BackgroundTransparency = 1,
-            LayoutOrder = 50,
+        Dragger = e(Dragger, {
+            OnDragChanged = props.OnDrag,
+            DragState = dragState,
+            Native = {
+                BackgroundColor3 = theme.topbarDraggerColor,
+                BackgroundTransparency = if dragState.on 
+                    then theme.topbarDraggerDragTransparency 
+                    else theme.topbarDraggerTransparency,
+                LayoutOrder = 50,
+            },
         }, {
             UIFlexItem = e("UIFlexItem", {
                 FlexMode = Enum.UIFlexMode.Shrink,

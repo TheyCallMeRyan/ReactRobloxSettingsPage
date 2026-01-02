@@ -1,11 +1,13 @@
 local React = require("@roblox_packages/React")
 
-local function useToggleState(default: boolean): {
+export type ToggleState = {
 	on: boolean,
 	enable: () -> (),
 	disable: () -> (),
 	toggle: () -> (),
 }
+
+local function useToggleState(default: boolean): ToggleState
 	local toggled, setToggled = React.useState(default)
 
 	local enable = React.useCallback(function()

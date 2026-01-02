@@ -2,7 +2,6 @@ local React = require("@roblox_packages/React")
 local e = React.createElement
 local ReactRoblox = require("@roblox_packages/ReactRoblox")
 local TabbedWindow = require("./TabbedWindow")
-local Home = require("./Home")
 local ThemesContext = require("../ThemesContext")
 local ContextStack = require("../ContextStack")
 
@@ -11,7 +10,7 @@ local controls = {
    Resizable = true,
    Closeable = true,
 
-   CurrentTab = "Home",
+   InitialTab = "Home",
 }
 
 local Tabs = {
@@ -21,8 +20,11 @@ local Tabs = {
    Credits = { Icon = "rbxassetid://13488593972", LayoutOrder = 40 },
 }
 
-local PageLookup = {
-   Home = Home,
+local PageLookup: {[string]: React.React_Component<any, any>} = {
+   Home = require("./Pages/Home") :: React.React_Component<any, any>,
+   Settings = require("./Pages/Settings") :: React.React_Component<any, any>,
+   Help = require("./Pages/Help") :: React.React_Component<any, any>,
+   Credits = require("./Pages/Credits") :: React.React_Component<any, any>,
 }
 
 local story = {
@@ -30,11 +32,7 @@ local story = {
    reactRoblox = ReactRoblox,
    controls = controls,
    story = function(props)
-      local CurrentTab = props.controls.CurrentTab
-      local Page = PageLookup[CurrentTab]
-      local Contents = { 
-         Contents = e(Page) :: React.ReactNode 
-      }
+      local InitialTab = props.controls.InitialTab
 
       return e("Frame", {
          Size = UDim2.fromScale(1, 1),
@@ -53,8 +51,8 @@ local story = {
                Closeable = props.controls.Closeable,
                
                Tabs = Tabs,
-               CurrentTab = CurrentTab,
-               Contents = Contents,
+               InitialTab = InitialTab,
+               PageLookup = PageLookup,
             }) :: any
          }) :: any,
       })
