@@ -1,0 +1,46 @@
+name = "theycallmeryan/rojo_test"
+version = "0.0.1"
+description = "Testing rojo tooling"
+authors = ["TheyCallMeRyan"]
+
+[target]
+environment = "roblox"
+
+[indices]
+default = "https://github.com/pesde-pkg/index"
+
+[wally_indices]
+default = "https://github.com/UpliftGames/wally-index"
+
+[scripts]
+roblox_sync_config_generator = ".pesde/scripts/roblox_sync_config_generator.luau"
+sourcemap_generator = ".pesde/scripts/sourcemap_generator.luau"
+
+[dev_dependencies]
+scripts = { name = "pesde/scripts_rojo", version = "^0.2.0", target = "lune" }
+rojo = { name = "pesde/rojo", version = "^7.7.0-rc.1", target = "lune" }
+stylua = { name = "pesde/stylua", version = "^2.3.1", target = "lune" }
+luau_lsp = { name = "pesde/luau_lsp", version = "^1.58.0", target = "lune" }
+selene = { name = "pesde/selene", version = "^0.29.0+toolchainlib.1", target = "lune" }
+darklua = { name = "pesde/darklua", version = "^0.17.3", target = "lune" }
+
+[engines]
+pesde = "^0.7.0"
+lune = "^0.10.2"
+
+[dependencies]
+# feces = { name = "killergg/feces", version = "^1.1.2" }
+# jabby = { wally = "alicesaidhi/jabby", version = "^0.2.2", target = "luau" }
+# jecs = { wally = "ukendio/jecs", version = "^0.5.5" }
+# jecs-utils = { wally = "mark-marks/jecs-utils", version = "^0.1.7-rc.1" }
+# jecs = { name = "marked/jecs", version = "^0.9.0", target = "luau" }
+# hammer = { name = "marked/hammer", version = "^0.2.0", target = "luau" }
+React = { wally = "jsdotlua/react", version = "^17.2.1" }
+ReactRoblox = { wally = "jsdotlua/react-roblox", version = "^17.2.1" }
+Charm = { wally = "littensy/charm", version = "^0.10.0" }
+ReactCharm  = { wally = "littensy/react-charm", version = "^0.3.0" }
+Sift  = { wally = "csqrl/sift", version = "^0.0.11" }
+
+[overrides]
+# "hammer>jecs" = "jecs"
+# "jabby>jecs" = "jecs"

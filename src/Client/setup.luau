@@ -1,0 +1,3 @@
+require("./setupReact")
+
+return nil

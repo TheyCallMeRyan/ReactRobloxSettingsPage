@@ -1,0 +1,17 @@
+# Project place file
+/JECS-Testing.rbxl
+
+# Roblox Studio lock files
+/*.rbxlx.lock
+/*.rbxl.lock
+
+sourcemap.json
+Packages/
+**/*.rbx[l]*
+.DS_Store
+roblox.yml
+roblox.toml
+globalTypes.d.lua
+
+**/sourcemap.json
+dist/
